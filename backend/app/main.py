@@ -15,6 +15,16 @@ from app.routers import auth, persons, recognition, gate, visitors, history, das
 async def lifespan(app: FastAPI):
     # 1. Initialize Database Schema
     Base.metadata.create_all(bind=engine)
+    try:
+        with engine.connect() as conn:
+            cursor = conn.connection.cursor()
+            cursor.execute("PRAGMA table_info(users)")
+            cols = [row[1] for row in cursor.fetchall()]
+            if cols and "email" not in cols:
+                cursor.execute("ALTER TABLE users ADD COLUMN email VARCHAR(120)")
+                conn.connection.commit()
+    except Exception:
+        pass
     
     # 2. Bootstrap default admin user
     db = SessionLocal()

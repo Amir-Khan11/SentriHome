@@ -19,12 +19,20 @@ class UserLogin(BaseModel):
 class UserCreate(BaseModel):
     username: str
     password: str
+    email: Optional[str] = None
     full_name: Optional[str] = None
     role: str = "admin"
+
+class UserRegister(BaseModel):
+    username: str
+    password: str
+    email: Optional[str] = None
+    full_name: Optional[str] = None
 
 class UserOut(BaseModel):
     id: int
     username: str
+    email: Optional[str] = None
     full_name: Optional[str] = None
     role: str
     is_active: bool
